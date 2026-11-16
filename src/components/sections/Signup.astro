@@ -505,8 +505,11 @@ const fields = [
       };
 
       submit.disabled = true;
+      // Krátký kód chyby v hlášce usnadní hledání příčiny (síť / odpověď serveru / kontrola údajů)
+      let code = 'config';
       try {
-        if (!endpoint) throw new Error('Chybí adresa skriptu');
+        if (!endpoint) throw new Error();
+        code = 'network';
         // text/plain = bez předběžného CORS dotazu, který Apps Script neumí obsloužit
         const res = await fetch(endpoint, {
           method: 'POST',
@@ -514,12 +517,20 @@ const fields = [
           body: JSON.stringify({ action: 'submit', data: payload }),
           redirect: 'follow',
         });
-        const result = await res.json();
-        if (!result.ok) throw new Error(result.error);
+        code = `http-${res.status}`;
+        const text = await res.text();
+        code = 'format';
+        const result = JSON.parse(text);
+        code = String(result.error ?? 'unknown');
+        if (!result.ok) throw new Error();
         done();
       } catch {
         status.classList.add('is-error');
-        status.textContent = `Přihlášku se nepodařilo odeslat. Zkuste to prosím znovu, nebo nám napište na ${email}.`;
+        status.textContent =
+          code === 'invalid'
+            ? 'Některý údaj se nepodařilo ověřit (zkontrolujte prosím e-mail, telefon a datum narození). Pokud je vše v pořádku, napište nám na ' +
+              `${email}. (Kód chyby: ${code})`
+            : `Přihlášku se nepodařilo odeslat. Zkuste to prosím znovu, nebo nám napište na ${email}. (Kód chyby: ${code})`;
       } finally {
         submit.disabled = false;
       }
