@@ -51,6 +51,9 @@ const tagAttrs = href ? { href } : { type };
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    /* Safari na iPhonu neořízne animovaný přechod podle zaoblení (overflow + border-radius) – clip-path ano */
+    clip-path: inset(0 round 14px);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
     border-color: rgba(255, 255, 255, 0.16);
     background: #3f63c4;
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
