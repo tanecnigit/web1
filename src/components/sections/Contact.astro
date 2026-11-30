@@ -89,9 +89,11 @@ import { venue, contact, course } from '../../data/content.js';
     font-size: 0.9rem;
   }
 
-  .contact__sub a:hover,
-  .contact__link:hover {
-    color: var(--accent);
+  @media (hover: hover) {
+    .contact__sub a:hover,
+    .contact__link:hover {
+      color: var(--accent);
+    }
   }
 
   @media (max-width: 860px) {

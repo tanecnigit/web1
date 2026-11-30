@@ -188,8 +188,10 @@ const fields = [
     padding: clamp(1.5rem, 4vw, 2.5rem);
   }
 
-  .form:hover {
-    border-color: rgba(255, 255, 255, 0.12);
+  @media (hover: hover) {
+    .form:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
   }
 
   .form__grid {
@@ -227,7 +229,7 @@ const fields = [
   }
 
   .field__opt {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.72);
     font-weight: 400;
   }
 
@@ -250,7 +252,7 @@ const fields = [
 
   .field input::placeholder,
   .field textarea::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.58);
   }
 
   /* Automatické vyplňování v prohlížeči nesmí pole přebarvit na bílo */
@@ -264,10 +266,12 @@ const fields = [
     resize: vertical;
   }
 
-  .field input:hover,
-  .field textarea:hover {
-    background: rgba(255, 255, 255, 0.13);
-    border-color: rgba(255, 255, 255, 0.32);
+  @media (hover: hover) {
+    .field input:hover,
+    .field textarea:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
   }
 
   .field input:focus,
@@ -365,7 +369,7 @@ const fields = [
   }
 
   .contact-card .label {
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.75);
   }
 
   .contact-card__name {
@@ -388,7 +392,7 @@ const fields = [
 
   .contact-card__list :global(.icon) {
     flex: none;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.75);
   }
 
   .contact-card__list a {
@@ -398,8 +402,10 @@ const fields = [
     transition: background-size 0.3s var(--ease);
   }
 
-  .contact-card__list a:hover {
-    background-size: 100% 1px;
+  @media (hover: hover) {
+    .contact-card__list a:hover {
+      background-size: 100% 1px;
+    }
   }
 
   .contact-card__note {

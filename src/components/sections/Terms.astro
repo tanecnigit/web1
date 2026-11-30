@@ -52,8 +52,10 @@ const blocks = [
     transition: background-color 0.3s var(--ease);
   }
 
-  .terms__block:hover {
-    background: rgba(255, 255, 255, 0.025);
+  @media (hover: hover) {
+    .terms__block:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
   }
 
   .terms__num {

@@ -32,9 +32,14 @@ const { title, group, open = false } = Astro.props;
     transition: background-color 0.3s var(--ease);
   }
 
-  .accordion:hover,
   .accordion.is-open {
     background: rgba(255, 255, 255, 0.03);
+  }
+
+  @media (hover: hover) {
+    .accordion:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
   }
 
   .accordion__summary {
@@ -84,9 +89,14 @@ const { title, group, open = false } = Astro.props;
     transform: translateY(4px);
   }
 
-  .accordion__summary:hover .accordion__icon,
   .accordion.is-open .accordion__icon {
     color: var(--text);
+  }
+
+  @media (hover: hover) {
+    .accordion__summary:hover .accordion__icon {
+      color: var(--text);
+    }
   }
 
   .accordion.is-open .accordion__icon :global(.accordion__icon-closed),

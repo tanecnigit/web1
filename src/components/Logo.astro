@@ -32,8 +32,10 @@ const { href = '#top', mark = false } = Astro.props;
     transition: transform 0.4s var(--ease);
   }
 
-  .logo:hover .logo__mark {
-    transform: rotate(-6deg) scale(1.08);
+  @media (hover: hover) {
+    .logo:hover .logo__mark {
+      transform: rotate(-6deg) scale(1.08);
+    }
   }
 
   .logo__name {
@@ -43,6 +45,6 @@ const { href = '#top', mark = false } = Astro.props;
   }
 
   .logo__name span {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.7);
   }
 </style>

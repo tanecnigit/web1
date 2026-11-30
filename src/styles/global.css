@@ -16,8 +16,8 @@
   --grain: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='220'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200.14%200%200%200%20-0.05'/%3E%3C/filter%3E%3Crect%20width='100%'%20height='100%'%20filter='url(%23n)'/%3E%3C/svg%3E");
 
   --text: #ffffff;
-  --text-muted: #8a8a8a;
-  --text-subtle: #6e6e6e;
+  --text-muted: #a8a8a8;
+  --text-subtle: #8f8f8f;
 
   /* Čtyři odstíny z gradientu v úvodu – pro rozlišení položek (ikony, čísla, odrážky) */
   --tone-1: #ec8bb7; /* růžová */
@@ -233,7 +233,7 @@ html.lenis {
 .label {
   color: var(--text-subtle);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 400;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -288,9 +288,11 @@ html.lenis {
     background-color 0.25s var(--ease);
 }
 
-.card:hover {
-  border-color: var(--line-strong);
-  background: var(--surface-2);
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+  }
 }
 
 /* Čtverečky v rozích rámečků a průsečících linek (komponenta Corners.astro) */

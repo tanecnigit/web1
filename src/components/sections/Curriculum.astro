@@ -72,8 +72,10 @@ import { curriculum, audience } from '../../data/content.js';
     --tone-b: var(--tone);
   }
 
-  .topic:hover {
-    background: rgba(255, 255, 255, 0.025);
+  @media (hover: hover) {
+    .topic:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
   }
 
   .topic :global(.topic-icon) {
@@ -82,9 +84,11 @@ import { curriculum, audience } from '../../data/content.js';
     transition: transform 0.5s var(--ease);
   }
 
-  .topic:hover :global(.topic-icon) {
-    transform: translateY(-3px);
-    transition-delay: 0s;
+  @media (hover: hover) {
+    .topic:hover :global(.topic-icon) {
+      transform: translateY(-3px);
+      transition-delay: 0s;
+    }
   }
 
   .topic__body {

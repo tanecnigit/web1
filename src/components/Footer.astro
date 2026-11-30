@@ -93,7 +93,7 @@ const links = [...nav, cta, { href: '#podminky', label: 'Storno podmínky a GDPR
   .footer__heading {
     margin-bottom: 1rem;
     color: var(--text-subtle);
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -113,8 +113,10 @@ const links = [...nav, cta, { href: '#podminky', label: 'Storno podmínky a GDPR
     transition: color 0.2s var(--ease);
   }
 
-  .footer a:hover {
-    color: var(--text);
+  @media (hover: hover) {
+    .footer a:hover {
+      color: var(--text);
+    }
   }
 
   .footer__bottom {

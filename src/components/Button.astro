@@ -88,11 +88,18 @@ const tagAttrs = href ? { href } : { type };
     pointer-events: none;
   }
 
-  .btn--waves:hover,
   .btn--waves:focus-visible {
     background-color: transparent;
     border-color: rgba(255, 255, 255, 0.4);
     box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .btn--waves:hover {
+      background-color: transparent;
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: none;
+    }
   }
 
   @keyframes btn-waves {
@@ -124,18 +131,43 @@ const tagAttrs = href ? { href } : { type };
       transform 0.35s var(--ease);
   }
 
-  .btn:hover,
   .btn:focus-visible {
     background-color: #111113;
     border-color: rgba(255, 255, 255, 0.14);
   }
 
-  .btn:hover .btn__arrow,
+  @media (hover: hover) {
+    .btn:hover {
+      background-color: #111113;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+  }
+
   .btn:focus-visible .btn__arrow {
     width: 16px;
     margin-right: 0.8rem;
     opacity: 1;
     transform: none;
+  }
+
+  @media (hover: hover) {
+    .btn:hover .btn__arrow {
+      width: 16px;
+      margin-right: 0.8rem;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Dotyk: krátké „zamáčknutí“ místo hover efektu, bez modrého záblesku prohlížeče */
+  .btn {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+    transition-duration: 0.08s;
   }
 
   .btn:disabled {
